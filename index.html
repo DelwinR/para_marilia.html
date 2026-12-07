@@ -1,90 +1,137 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8e7eb">
-<title>Para mi princesita ♡</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz cumpleaños, mi princesita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-:root{--rose:#b65c76;--deep:#74394f;--gold:#c9a66b;--paper:#fffaf7}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;overflow:hidden;display:grid;place-items:center;font-family:Georgia,'Times New Roman',serif;color:var(--deep);background:radial-gradient(ellipse at 50% 20%,#fff8f5 0,#f7e4e8 42%,#e9c5d0 100%)}
-.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 25%,rgba(116,57,79,.09) 100%)}
-.scene{position:relative;width:min(92vw,620px);min-height:590px;display:grid;place-items:center;padding:25px}
-.intro{text-align:center;position:relative;z-index:3;transition:opacity .7s,transform .7s}
-.kicker{letter-spacing:.28em;text-transform:uppercase;font:11px Arial,sans-serif;color:#9b6879;margin-bottom:18px}
-h1{font-size:clamp(35px,7vw,57px);font-weight:normal;margin:0 0 12px;color:var(--deep)}
-.subtitle{font-style:italic;color:#946678;font-size:17px;margin:0 0 30px}
-.open-btn{border:1px solid var(--gold);background:linear-gradient(135deg,#fffdf9,#f8e9e9);color:var(--deep);padding:14px 27px;border-radius:40px;font:14px Georgia;letter-spacing:.04em;cursor:pointer;box-shadow:0 9px 28px #9e617326;transition:transform .25s,box-shadow .25s}
-.open-btn:hover{transform:translateY(-3px);box-shadow:0 13px 32px #9e61733b}
-.ornament{font-size:26px;color:var(--gold);margin:0 0 16px}
-.letter{position:absolute;z-index:4;width:min(100%,510px);max-height:78vh;overflow:auto;padding:clamp(28px,6vw,52px);background:linear-gradient(145deg,#fffdf9,#fff8f4);border:1px solid #dfc69d;border-radius:5px;box-shadow:0 24px 70px #67394b30;text-align:center;opacity:0;transform:translateY(35px) scale(.97);pointer-events:none;transition:opacity .9s,transform .9s}
-.letter:before,.letter:after{content:"✦";position:absolute;color:var(--gold);font-size:17px}
-.letter:before{top:15px;left:18px}.letter:after{bottom:15px;right:18px}
-body.open .intro{opacity:0;transform:translateY(-20px);pointer-events:none}
-body.open .letter{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
-.letter .small{font:11px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#ad7c88;margin:0 0 17px}
-.letter h2{font-weight:normal;font-size:clamp(27px,5vw,38px);margin:0 0 23px;color:var(--deep)}
-.letter p{font-size:17px;line-height:1.85;margin:0 auto 16px;max-width:390px;color:#684958}
-.letter .signature{font-style:italic;color:#a75c76;margin-top:25px}
-.close{margin-top:14px;background:transparent;border:0;color:#9b6879;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font:13px Georgia}
-.petal{position:fixed;top:-35px;z-index:1;pointer-events:none;color:#c77e94;opacity:.75;animation:fall linear forwards}
-@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(650deg);opacity:.08}}
-@media(max-width:480px){.scene{min-height:560px}.letter{max-height:82vh}.letter p{font-size:16px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+:root{
+  color-scheme: light;
+  --rosa-claro:#FBD5DE; --rosa:#F4A9BC; --rosa-fuerte:#C8466E;
+  --papel:#FFF4F6; --vino:#6B1F3A; --oro:#C9A24B;
+  --script:'Pinyon Script','Snell Roundhand','Brush Script MT',cursive;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;height:100%;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,#FFE3EA 0%,var(--rosa-claro) 55%,var(--rosa) 100%);
+  background-color:var(--rosa-claro);
+  font-family:var(--serif);color:var(--vino);
+  -webkit-tap-highlight-color:transparent;
+}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px}
+
+/* Sobre */
+.sobre-wrap{display:flex;flex-direction:column;align-items:center;gap:28px;transition:transform .9s ease,opacity .7s ease .1s}
+.sobre-wrap.fuera{transform:translateY(60px) scale(.92);opacity:0;pointer-events:none}
+.sobre{position:relative;width:min(300px,78vw);aspect-ratio:3/2;perspective:900px;cursor:pointer;border:0;background:none;padding:0}
+.sobre .fondo{position:absolute;inset:0;background:var(--rosa-fuerte);border-radius:6px;box-shadow:0 18px 40px rgba(107,31,58,.28)}
+.sobre .frente{position:absolute;inset:0;border-radius:6px;background:#D9587F;
+  clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.sobre .tapa{position:absolute;left:0;right:0;top:0;height:56%;background:#E36C90;
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;
+  transition:transform .8s cubic-bezier(.5,0,.2,1);z-index:3}
+.sobre.abierto .tapa{transform:rotateX(180deg);z-index:0}
+.sello{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;z-index:4;
+  display:grid;place-items:center;border-radius:50%;background:var(--oro);color:#fff;font-size:22px;
+  box-shadow:0 3px 8px rgba(0,0,0,.25);transition:opacity .3s;animation:late 1.8s ease-in-out infinite}
+.sobre.abierto .sello{opacity:0;animation:none}
+@keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.pista{font-family:var(--script);font-size:30px;margin:0;color:var(--vino)}
+
+/* Carta */
+.carta{position:absolute;width:min(560px,100%);max-height:calc(100% - 24px);overflow:auto;
+  background:var(--papel);border-radius:10px;padding:34px 28px 30px;
+  box-shadow:0 24px 60px rgba(107,31,58,.3);border:1px solid #F3B9C7;
+  opacity:0;transform:translateY(40px) scale(.96);pointer-events:none;transition:opacity 1s ease,transform 1s ease}
+.carta.visible{opacity:1;transform:none;pointer-events:auto}
+.carta h1{font-family:var(--script);font-weight:400;font-size:clamp(40px,11vw,58px);line-height:1.1;margin:0 0 6px;text-align:center;color:var(--rosa-fuerte)}
+.carta .sub{text-align:center;font-style:italic;font-size:19px;margin:0 0 22px;color:var(--vino)}
+.carta p.txt{font-size:clamp(19px,4.9vw,22px);line-height:1.6;margin:0 0 14px;max-width:34em}
+.carta .firma{font-family:var(--script);font-size:34px;text-align:right;margin:18px 0 0;color:var(--rosa-fuerte);line-height:1.2}
+.carta .firma small{display:block;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--vino)}
+.carta .filete{height:1px;background:linear-gradient(90deg,transparent,var(--oro),transparent);margin:0 0 20px;border:0}
+
+.musica{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;
+  border:0;background:rgba(255,255,255,.75);color:var(--rosa-fuerte);font-size:20px;cursor:pointer;display:none;z-index:10;
+  box-shadow:0 4px 12px rgba(107,31,58,.2)}
+.musica.on{display:grid;place-items:center}
+.musica:focus-visible,.sobre:focus-visible{outline:3px solid var(--vino);outline-offset:4px}
+
+.rosa{position:fixed;top:-50px;pointer-events:none;opacity:0;z-index:5;line-height:1;animation:cae linear forwards;filter:drop-shadow(0 3px 4px rgba(107,31,58,.25))}
+@keyframes cae{0%{transform:translate(0,0) rotate(0deg);opacity:0}8%{opacity:1}90%{opacity:1}100%{transform:translate(var(--dx,0px),112vh) rotate(var(--giro,360deg));opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .sello{animation:none}.rosa{display:none}
+  .sobre .tapa,.carta,.sobre-wrap{transition-duration:.01s}
+}
 </style>
 </head>
 <body>
-<div class="glow"></div>
-<main class="scene">
-  <section class="intro" aria-label="Sorpresa de cumpleaños">
-    <div class="ornament">✧ ❀ ✧</div>
-    <div class="kicker">Una sorpresa para alguien especial</div>
-    <h1>Mi princesita</h1>
-    <p class="subtitle">Hay detalles que merecen abrirse despacio…</p>
-    <button class="open-btn" id="openBtn">Abrir tu carta ♡</button>
-  </section>
-  <article class="letter" id="letter" aria-label="Carta de cumpleaños">
-    <p class="small">Con todo mi amor</p>
-    <h2>Para mi princesita ♡</h2>
-    <p>Si el mundo se detuviera ahora,<br>yo igual te elegiría.<br>Porque contigo todo tiene ritmo,<br>sentido… y corazón.</p>
-    <p>Y si tú bailas conmigo,<br>yo no necesito nada más.</p>
-    <p class="signature">Con amor,<br>tu bebé 💕</p>
-    <button class="close" id="closeBtn">Cerrar la carta</button>
+<div class="stage">
+  <div class="sobre-wrap" id="sobreWrap">
+    <button class="sobre" id="sobre" aria-label="Abrir la carta">
+      <span class="fondo"></span>
+      <span class="frente"></span>
+      <span class="tapa"></span>
+      <span class="sello" aria-hidden="true">♥</span>
+    </button>
+    <p class="pista">Toca para abrir</p>
+  </div>
+
+  <article class="carta" id="carta" aria-live="polite">
+    <h1>Feliz cumpleaños, mi princesita</h1>
+    <p class="sub">Hoy es tu día</p>
+    <hr class="filete">
+    <p class="txt">Hoy quisiera estar ahí para despertarte con un abrazo, cantarte el cumpleaños feliz y verte soplar las velitas.</p>
+    <p class="txt">La distancia no me deja hacerlo, pero ningún kilómetro detiene lo que siento. Por eso te mando esta lluvia de rosas: son todas las que hoy quisiera ponerte en las manos.</p>
+    <p class="txt">Celebro el día en que naciste, porque ese día el mundo se volvió un poco más bonito, y años después mi vida entera cambió contigo.</p>
+    <p class="txt">Pide un deseo grande, mi amor, porque hoy mereces todos. Que este nuevo año te traiga salud, alegría y cada sueño que guardas en el corazón.</p>
+    <p class="txt">Cuando soples tus velitas, piensa que estoy soplando contigo desde aquí. Y cuando volvamos a estar juntos, te debo un abrazo largo y un pastel para los dos.</p>
+    <p class="txt">¡Feliz cumpleaños, amor de mi vida!</p>
+    <p class="firma"><small>Con todo mi amor,</small>Tu esposo</p>
   </article>
-</main>
-<audio id="music" preload="auto">
-  <source src="cancion_princesita_60s.mp3.mp3" type="audio/mpeg">
-</audio>
+</div>
+
+<button class="musica" id="musica" aria-label="Pausar música">♪</button>
+<audio id="audio" preload="auto" loop src="cancion_princesita_60s.mp3.mp3"></audio>
+
 <script>
-const music=document.getElementById('music');
-let petalTimer=null;
-function makePetal(){
-  const p=document.createElement('span');
-  p.className='petal';
-  p.textContent=['✿','❀','✧'][Math.floor(Math.random()*3)];
-  p.style.left=Math.random()*100+'vw';
-  p.style.fontSize=(12+Math.random()*15)+'px';
-  p.style.setProperty('--drift',(Math.random()*180-90)+'px');
-  p.style.animationDuration=(7+Math.random()*6)+'s';
-  document.body.appendChild(p);
-  setTimeout(()=>p.remove(),14000);
-}
-function openLetter(){
-  document.body.classList.add('open');
-  music.currentTime=0;
-  music.play().catch(()=>{});
-  if(!petalTimer){makePetal();petalTimer=setInterval(makePetal,450);}
-}
-function closeLetter(){
-  document.body.classList.remove('open');
-  music.pause();
-  music.currentTime=0;
-  if(petalTimer){clearInterval(petalTimer);petalTimer=null;}
-  document.querySelectorAll('.petal').forEach(p=>p.remove());
-}
-document.getElementById('openBtn').addEventListener('click',openLetter);
-document.getElementById('closeBtn').addEventListener('click',closeLetter);
+(function(){
+  var sobre=document.getElementById('sobre'),wrap=document.getElementById('sobreWrap'),
+      carta=document.getElementById('carta'),audio=document.getElementById('audio'),
+      btn=document.getElementById('musica'),abierto=false,timer=null;
+  function lluvia(){
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var n=0;timer=setInterval(function(){
+      if(n++>90){clearInterval(timer);return}
+      var c=document.createElement('span');c.className='rosa';c.textContent=Math.random()<.25?'🌸':'🌹';
+      c.style.left=Math.random()*94+'vw';c.style.fontSize=(20+Math.random()*20)+'px';
+      c.style.animationDuration=(5+Math.random()*4)+'s';
+      c.style.setProperty('--dx',(Math.random()*120-60)+'px');
+      c.style.setProperty('--giro',(Math.random()*720-360)+'deg');
+      document.body.appendChild(c);setTimeout(function(){c.remove()},9500);
+    },260);
+  }
+  sobre.addEventListener('click',function(){
+    if(abierto)return;abierto=true;
+    sobre.classList.add('abierto');
+    var p=audio.play();if(p&&p.catch)p.catch(function(){});
+    btn.classList.add('on');
+    setTimeout(function(){wrap.classList.add('fuera')},850);
+    setTimeout(function(){carta.classList.add('visible');lluvia()},1300);
+  });
+  btn.addEventListener('click',function(){
+    if(audio.paused){audio.play();btn.textContent='♪';btn.setAttribute('aria-label','Pausar música')}
+    else{audio.pause();btn.textContent='✕';btn.setAttribute('aria-label','Reanudar música')}
+  });
+})();
 </script>
 </body>
 </html>
